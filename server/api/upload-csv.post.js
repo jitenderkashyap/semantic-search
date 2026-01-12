@@ -3,15 +3,25 @@ import Papa from 'papaparse/papaparse.min.js';
 
 export default defineEventHandler(async (event) => {
   try {
+    /* ------------------ READ FORM DATA ------------------ */
+    const formData = await readMultipartFormData(event);
+    const fileItem = formData?.find((i) => i.name === 'file');
+
+    const title = formData.find(p => p.name === 'title')?.data?.toString();
+    const indexName =formData.find(p => p.name === 'setName')?.data?.toString();
+
+    if (!fileItem) {
+      throw createError({ statusCode: 400, statusMessage: 'No file uploaded' });
+    }
+
     const ES_HOST = 'http://localhost:9200';
-    const indexName = 'semantic-search';
 
     /* ------------------ DELETE INDEX IF EXISTS ------------------ */
     let indexExists = false;
     try {
       await $fetch(`${ES_HOST}/${indexName}`, { method: 'HEAD' });
       indexExists = true;
-    } catch (e) {}
+    } catch (e) { }
 
     if (indexExists) {
       await $fetch(`${ES_HOST}/${indexName}`, { method: 'DELETE' });
@@ -37,16 +47,6 @@ export default defineEventHandler(async (event) => {
       headers: { 'Content-Type': 'application/json' },
       body: indexConfig
     });
-
-    /* ------------------ READ FORM DATA ------------------ */
-    const formData = await readMultipartFormData(event);
-    const fileItem = formData?.find((i) => i.name === 'file');
-
-    const title = formData.find(p => p.name === 'title')?.data?.toString();
-
-    if (!fileItem) {
-      throw createError({ statusCode: 400, statusMessage: 'No file uploaded' });
-    }
 
     /* ------------------ PARSE CSV ------------------ */
     const csvString = fileItem.data.toString('utf-8');

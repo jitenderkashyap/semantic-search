@@ -1,15 +1,16 @@
 <template>
   <div class="container">
-    <h1>🔍 Semantic Search</h1>
+    <h1>🔍 Semantic Search For {{ slug }}</h1>
 
     <form @submit.prevent="search">
-      <input
+      <UInput
+        size="xl"
         v-model="query"
         type="text"
         placeholder="Type your search..."
         class="search-input"
       />
-      <button :disabled="loading">Search</button>
+      <UButton size="xl" color="primary" :disabled="loading">Search</UButton>
     </form>
 
     <p v-if="loading">Searching...</p>
@@ -33,6 +34,10 @@
 
 <script setup>
 import { ref } from 'vue';
+import { useRoute } from 'vue-router';
+
+const route = useRoute();
+const slug = route.params.slug;
 
 const query = ref('');
 const results = ref([]);
@@ -48,7 +53,7 @@ const search = async () => {
   try {
     const res = await $fetch('/api/search', {
       method: 'POST',
-      body: { query: query.value }
+      body: { query: query.value , indexName:slug }
     });
 
     results.value = res.hits;

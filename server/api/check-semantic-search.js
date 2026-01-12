@@ -1,5 +1,5 @@
 export default defineEventHandler(async () => {
-  const SEMANTIC_SEARCH_URL = 'http://localhost:8000'
+  const SEMANTIC_SEARCH_URL = 'http://localhost:8000/health'
 
   try {
     const response = await fetch(SEMANTIC_SEARCH_URL)

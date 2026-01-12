@@ -15,7 +15,14 @@ app = FastAPI()
 # Request body model
 class SentenceRequest(BaseModel):
     sentences: List[str]
-
+# Health check endpoint
+@app.get("/health")
+def health_check():
+    return {
+        "status": "ok",
+        "message": "Sentence embedding API is running"
+    }
+    
 # API endpoint
 @app.post("/embed")
 def get_embedding(request: SentenceRequest):

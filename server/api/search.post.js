@@ -1,6 +1,6 @@
 export default defineEventHandler(async (event) => {
   try {
-    const { query } = await readBody(event);
+    const { query,indexName } = await readBody(event);
 
     if (!query) {
       throw createError({ statusCode: 400, statusMessage: 'Query is required' });
@@ -17,7 +17,7 @@ export default defineEventHandler(async (event) => {
 
     /* ---------- 2. KNN SEARCH ---------- */
     const esResponse = await $fetch(
-      'http://localhost:9200/semantic-search/_search',
+      `http://localhost:9200/${indexName}/_search`,
       {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },

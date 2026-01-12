@@ -1,6 +1,6 @@
 <template>
 
-  <UAlert :color="(elData?.running && elData?.versionValid) ? 'primary' : 'error'" variant="subtle"
+  <UAlert class="mt-2" :color="(elData?.running && elData?.versionValid) ? 'primary' : 'error'" variant="subtle"
     title="Elastic Search Status" :description="elPending ? 'loading' : elData?.message" icon="i-lucide-terminal" ,
     orientation="horizontal" :actions="[
       {
@@ -14,7 +14,7 @@
         onClick: elasticDocs
       }
     ]" />
-  <UAlert :color="ssData?.running ? 'primary' : 'error'" variant="subtle" title="Semantic Search Status"
+  <UAlert class="mt-2" :color="ssData?.running ? 'primary' : 'error'" variant="subtle" title="Semantic Search Status"
     :description="ssPending ? 'loading' : ssData?.message" icon="i-lucide-terminal" , orientation="horizontal" :actions="[
       {
         label: 'Refresh',
@@ -27,7 +27,9 @@
         onClick: semanticSearchDocs
       }
     ]" />
-    <CsvUploader/>
+  <CsvUploader />
+  <Indices />
+
 </template>
 
 <script setup>
@@ -40,10 +42,10 @@ function refreshElastic() {
 function refreshSemanticSearch() {
   ssRefresh();
 }
-function elasticDocs(){
-   navigateTo('/elastic-search-docs')
+function elasticDocs() {
+  navigateTo('/elastic-search-docs')
 }
-function semanticSearchDocs(){
+function semanticSearchDocs() {
   navigateTo('/semantic-search-docs')
 }
 </script>
