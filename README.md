@@ -16,3 +16,21 @@ A **semantic search application** built using **Elasticsearch** and **Python**, 
 - **Elasticsearch 9+** with vector search enabled
 - **sentence-transformers** (SBERT models)
 - **fastapi** (optional, for API endpoint)
+
+
+var form = new FormData();
+form.append("file", fileInput.files[0], "/C:/Users/JITENDER/Downloads/adsf.jpg");
+
+var settings = {
+  "url": "http://localhost:8002/embed-image",
+  "method": "POST",
+  "timeout": 0,
+  "processData": false,
+  "mimeType": "multipart/form-data",
+  "contentType": false,
+  "data": form
+};
+
+$.ajax(settings).done(function (response) {
+  console.log(response);
+});
